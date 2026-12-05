@@ -1,5 +1,5 @@
 # win-setup-scripts
-Note: AI wrote most of the implementation for this script. I directed the project, wrote some of the code myself, did all the testing in Windows 11 VMs, worked through the problems that came up, and wrote the docs. If you spot a bug or issue, let me know!
+Note: AI helped me write this script. I directed the project, wrote a good portion of the code myself, did all the testing in Windows 11 VMs, worked through the problems that came up, and wrote the docs. If you spot a bug or issue, let me know!
 
 
 A couple of PowerShell scripts I use when setting up a fresh Windows install,
@@ -8,9 +8,9 @@ mostly so I'm not clicking through the same cleanup by hand every time.
 ## Debloat.ps1
 
 Gets rid of the preinstalled Windows, OEM, and promo apps nobody asked for
-(looking at you, Candy Crush). There's a GUI and a console version, and it only
-ever removes what you actually pick. It's an app remover, not one of those
-"optimizer" tools: it doesn't touch Windows Update, Defender, services, the
+(looking at you, Candy Crush). There's a GUI version, and a console version, and it only
+ever removes what you actually choose. I want to make it clear that it's an app remover, not one of those
+"optimizer" tools: it doesn't touch Windows Updates, Defender, services, the
 registry (other than one restore-point setting it puts back), scheduled tasks,
 telemetry, or power settings.
 
@@ -18,7 +18,7 @@ telemetry, or power settings.
 
 ### What it does
 
-- Shows the removable apps that are actually installed on your machine.
+- Shows removable apps that are actually installed on your machine.
 - Removes the ones you pick, for every user account, and deprovisions them so new
   accounts don't get them back later.
 - Can make a System Restore point first.
@@ -29,29 +29,29 @@ telemetry, or power settings.
 
 - It leaves your files alone: documents, pictures, downloads, OneDrive, browser
   data, saved games, none of that gets deleted.
-- It never even lists the core stuff, so you can't nuke it by accident: the
+- It should never list the core stuff, so you can't nuke your PC by accident: the MS
   Store, Windows Terminal, Calculator, Photos, Snipping Tool, Windows Security,
   Camera, Notepad, Paint, the Xbox identity/framework bits games need, and the
   .NET / Visual C++ runtimes.
 - It doesn't promise to make your PC faster. You get back some disk space and a
   few less startup/background things running. Whether it actually feels snappier
-  is between you and your PC.
+  is between you and your PC (maybe a little placebo but I think it feels a tad snappier without all the windows slop on it...).
 
 ### The three categories
 
 - **Recommended (ticked by default).** The stuff most people don't want: the Bing
   suite, the Office/Get-Office hub, 3D apps, Solitaire, personal Teams (Chat),
-  Skype, Cortana, and preinstalled promo junk (Candy Crush, Spotify, Netflix,
+  Skype, Cortana, and preinstalled promo slop (Candy Crush, Spotify, Netflix,
   TikTok, that kind of thing).
 - **Optional (unticked by default).** Stuff plenty of people actually use, or that
-  could bite you, so you opt in yourself: Xbox apps, Phone Link, Media Player,
+  could break apps, so you tick them yourself: Xbox apps, Phone Link, Media Player,
   Movies & TV, Copilot, the new unified Teams (might be your work one), Clipchamp,
-  and Power Automate. All the OEM apps live here too, both the junk and the
+  and Power Automate. All the OEM apps are here too, both the junk and the
   driver/firmware ones (Lenovo Vantage, Dell SupportAssist, HP Support Assistant,
   and the HP/Dell promo apps). Anything that holds your own data is here as well,
   since removing it can lose it: Sticky Notes, OneNote, Journal, and Mail &
   Calendar.
-- **Protected (never listed).** The core stuff above isn't in the tool at all, so
+- **Protected (never listed).** The core items above isn't in the tool at all, so
   no mode can pick it.
 
 `-Recommended` mode only touches the Recommended set. Optional and protected stuff
@@ -82,9 +82,9 @@ powershell -ExecutionPolicy Bypass -File .\Debloat.ps1 -Recommended
 Add `-SkipRestorePoint` to skip the restore point. It needs admin and will ask
 for it. A sign-out or restart helps some of the changes settle.
 
-### Have a look before you remove
+### PLEASE TAKE A LOOK BEFORE YOU CONFIRM REMOVAL
 
-Read the list before you apply it. The optional stuff is unticked for a reason.
+PLEASE PLEASE PLEASE!!! Read the list of items you checked off before you hit apply. The optional items are unticked for a reason!!
 If you're not sure what something is, just leave it. Windows 10 and 11 ship
 different apps and Microsoft renames packages between builds, so what you see will
 be different machine to machine. The tool only shows what's actually installed and
@@ -132,9 +132,9 @@ written before removing anything. (Windows normally skips a restore point if it
 made one in the last 24 hours, so the script lifts that limit for its own call and
 puts the setting back after.) In unattended `-Recommended` mode, if it can't make
 the restore point it stops instead of removing stuff with no safety net. In the
-GUI and console it warns you and asks if you want to keep going.
+GUI and console it will warn you and ask if you want to keep going.
 
-A restore point is a safety net, not a guarantee. Removing a Store app isn't always
+A restore point is a safety net, NOT a guarantee. Removing a Store app isn't always
 cleanly undoable. Some apps you can reinstall from the Store after, some stay gone
 until the next big Windows update puts them back, and a restore point rolls back
 system state but isn't proof every removal can be perfectly undone. If an app
