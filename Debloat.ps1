@@ -335,7 +335,7 @@ $form.StartPosition = "CenterScreen"
 $form.MinimumSize = New-Object Drawing.Size(520, 560)
 
 $intro = New-Object Windows.Forms.Label
-$intro.Text = "Ticked items are recommended. Unticked are optional, review before removing. Only ticked items get removed."
+$intro.Text = "Ticked items are recommended. Unticked are optional, PLEASE review before removing. Only ticked items get removed."
 $intro.Location = New-Object Drawing.Point(12, 10)
 $intro.Size = New-Object Drawing.Size(560, 20)
 $form.Controls.Add($intro)
