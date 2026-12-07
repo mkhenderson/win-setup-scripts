@@ -23,7 +23,13 @@ telemetry, or power settings.
   accounts don't get them back later.
 - Can make a System Restore point first.
 - Tells you how many got removed, partially removed (gone for users but still
-  provisioned), failed, or weren't there to begin with.
+  provisioned), failed, or weren't there to begin with. In the GUI each app you
+  picked also gets marked right in the list after you hit Apply, like this:
+
+  ![Per-app status after Apply](screenshots/gui-status.png)
+
+- If your list looks short, that's just because most of the known apps aren't on
+  your PC. Tick "Show known apps that aren't installed" to see the rest greyed out.
 
 ### What it doesn't do
 
@@ -37,7 +43,7 @@ telemetry, or power settings.
   few less startup/background things running. Whether it actually feels snappier
   is between you and your PC (maybe a little placebo but I think it feels a tad snappier without all the windows slop on it...).
 
-### The three categories
+### The categories
 
 - **Recommended (ticked by default).** The stuff most people don't want: the Bing
   suite, the Office/Get-Office hub, 3D apps, Solitaire, personal Teams (Chat),
@@ -46,16 +52,24 @@ telemetry, or power settings.
 - **Optional (unticked by default).** Stuff plenty of people actually use, or that
   could break apps, so you tick them yourself: Xbox apps, Phone Link, Media Player,
   Movies & TV, Copilot, the new unified Teams (might be your work one), Clipchamp,
-  and Power Automate. All the OEM apps are here too, both the junk and the
+  Power Automate, Dev Home, the Microsoft 365 companion apps, Windows HDR
+  Calibration, Cross Device (Phone Link needs it), and OneDrive (syncing stops,
+  your cloud files stay online). All the OEM apps are here too, both the junk and the
   driver/firmware ones (Lenovo Vantage, Dell SupportAssist, HP Support Assistant,
   and the HP/Dell promo apps). Anything that holds your own data is here as well,
   since removing it can lose it: Sticky Notes, OneNote, Journal, and Mail &
   Calendar.
 - **Protected (never listed).** The core items above isn't in the tool at all, so
   no mode can pick it.
+- **Other installed apps (advanced, GUI only).** Hidden until you tick "Show other
+  installed apps". This is everything else installed that isn't on my list, so it's
+  stuff I haven't checked. Codecs, runtimes, Store and winget parts, Edge, language
+  packs, Office's helper bits, WSL, Sandbox and the protected apps are filtered out
+  of it. If you tick anything from here you get an extra warning before it goes.
+  Only tick what you know you don't need.
 
-`-Recommended` mode only touches the Recommended set. Optional and protected stuff
-isn't included. If you want an optional app gone, tick it yourself in the GUI or
+`-Recommended` mode only touches the Recommended set. Optional, protected and
+advanced stuff isn't included. If you want an optional app gone, tick it yourself in the GUI or
 pick it in the console menu.
 
 ### Running it
@@ -111,8 +125,16 @@ Hyper-V VM. What I confirmed there:
   the counts matched independent checks, nothing protected or unrelated got
   removed, and the VM went back to its clean checkpoint after.
 
+The December 2026 GUI update (new layout, the two show toggles, the advanced list,
+and per-app status after Apply) was checked on Windows 11 Pro 25H2 by rendering
+the real window with real app data and clicking through the toggles and buttons,
+without running any removals. The console menu now re-asks on bad input instead
+of skipping it, and that was tested by feeding it scripted answers (letters, out
+of range numbers, blanks, duplicates, Q/R/A, y/n), not with a real removal run.
+
 Not tested yet (just untested, not known problems):
 
+- The updated GUI doing real removals end to end, including the advanced list.
 - The `partial`, `failed`, and `absent` result cases (only clean removals
   happened).
 - Removing real OEM and third-party/promo apps (the clean image didn't have any),
